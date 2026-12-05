@@ -6,7 +6,11 @@ from app.db.session import database_url
 
 
 def run_migrations_offline() -> None:
-    context.configure(dialect_name="postgresql", target_metadata=Base.metadata, literal_binds=True)
+    context.configure(
+        url=database_url().render_as_string(hide_password=False),
+        target_metadata=Base.metadata,
+        literal_binds=True,
+    )
     with context.begin_transaction():
         context.run_migrations()
 
